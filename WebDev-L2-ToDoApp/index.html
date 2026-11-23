@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A simple, focused to-do list for managing daily tasks."
+    />
+    <title>Daily Tasks — To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <div>
+            <h1>Daily Tasks</h1>
+            <p class="tagline">A calm place to get things done.</p>
+          </div>
+        </div>
+        <p class="today" id="today"></p>
+      </header>
+
+      <section class="composer" aria-labelledby="composer-title">
+        <h2 id="composer-title" class="sr-only">Add a new task</h2>
+        <form id="task-form" class="task-form" autocomplete="off">
+          <label class="sr-only" for="task-input">Task description</label>
+          <span class="input-icon" aria-hidden="true">+</span>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="140"
+            placeholder="What needs to get done today?"
+            aria-describedby="input-hint"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+        <p class="hint" id="input-hint">Tip: press <kbd>Enter</kbd> to add a task</p>
+      </section>
+
+      <main class="board">
+        <section class="list-panel pending-panel" aria-labelledby="pending-heading">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
+              </span>
+              <h2 id="pending-heading">Pending Tasks</h2>
+            </div>
+            <span class="count-badge count-pending" id="pending-count" aria-live="polite">0 pending</span>
+          </div>
+          <ul class="task-list" id="pending-list" aria-labelledby="pending-heading"></ul>
+        </section>
+
+        <section class="list-panel completed-panel" aria-labelledby="completed-heading">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <h2 id="completed-heading">Completed Tasks</h2>
+            </div>
+            <span class="count-badge count-completed" id="completed-count" aria-live="polite">0 completed</span>
+          </div>
+          <ul class="task-list" id="completed-list" aria-labelledby="completed-heading"></ul>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="storage-note">Your tasks are saved in this browser.</span>
+        <button type="button" id="clear-completed" class="link-button">Clear completed</button>
+      </footer>
+    </div>
+
+    <div class="sr-only" id="live-region" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
