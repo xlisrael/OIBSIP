@@ -4,9 +4,7 @@
   const STORAGE_KEY = "daily-tasks.tasks.v1";
   const MAX_TEXT_LENGTH = 140;
 
-  /* ------------------------------------------------------------------ *
-   * Store — persistence layer (localStorage with an in-memory fallback)
-   * ------------------------------------------------------------------ */
+  //  Store — persistence layer (localStorage with an in-memory fallback)
 
   const Store = {
     available: (function () {
@@ -66,9 +64,8 @@
     },
   };
 
-  /* ------------------------------------------------------------------ *
-   * State
-   * ------------------------------------------------------------------ */
+  
+   // State
 
   let tasks = Store.load();
   let editingId = null;
@@ -87,9 +84,9 @@
     storageNote: document.getElementById("storage-note"),
   };
 
-  /* ------------------------------------------------------------------ *
-   * Helpers
-   * ------------------------------------------------------------------ */
+  
+  // Helpers
+   
 
   function createId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -132,10 +129,8 @@
     return tasks.find((task) => task.id === id);
   }
 
-  /* ------------------------------------------------------------------ *
-   * Controller — all state mutations go through here
-   * ------------------------------------------------------------------ */
-
+// Controller — all state mutations go through here
+ 
   function addTask(text) {
     const clean = text.trim().slice(0, MAX_TEXT_LENGTH);
     if (!clean) return;
@@ -234,9 +229,8 @@
     if (id) focusTaskAction(id, "edit");
   }
 
-  /* ------------------------------------------------------------------ *
-   * View — builds DOM from state using textContent (no HTML injection)
-   * ------------------------------------------------------------------ */
+  // View — builds DOM from state using textContent (no HTML injection)
+   
 
   function iconButton(action, label, path, extraClass) {
     const button = document.createElement("button");
@@ -416,9 +410,8 @@
     renderList(completed, els.completedList, "completed");
   }
 
-  /* ------------------------------------------------------------------ *
-   * Events
-   * ------------------------------------------------------------------ */
+  // Events
+ 
 
   els.form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -468,10 +461,9 @@
 
   els.clearCompleted.addEventListener("click", clearCompleted);
 
-  /* ------------------------------------------------------------------ *
-   * Init
-   * ------------------------------------------------------------------ */
-
+ 
+  // Init
+   
   els.today.textContent = new Intl.DateTimeFormat(undefined, {
     weekday: "long",
     month: "long",

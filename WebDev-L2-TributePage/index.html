@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO / sharing -->
+  <meta name="description" content="A tribute to Nathan 'NF' Feuerstein — rapper, singer, songwriter and producer. Explore his story, signature style and career milestones from 2010 to 2023." />
+  <meta name="author" content="[Your Name] — Oasis Infobyte Web Development Intern" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <title>Nathan &ldquo;NF&rdquo; Feuerstein &mdash; Real Music. Unfiltered Emotion.</title>
+
+  <!-- Google Fonts: Cinzel (cinematic display) + Inter (clean body copy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Keyboard users can jump straight to the content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================================================
+       HEADER  |  Title + tagline + primary navigation
+       ============================================================ -->
+  <header class="site-header" id="top">
+    <nav class="site-nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="NF tribute page, back to top">
+        <span class="brand-mark" aria-hidden="true">ИF</span>
+        <span class="brand-text">NF Real Music</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="#biography">Biography</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#quote">Words</a></li>
+        <li><a href="#legacy">Legacy</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-content container">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>A tribute to</p>
+      <h1>Nathan <span class="title-accent">&ldquo;NF&rdquo;</span> Feuerstein</h1>
+      <p class="tagline">Real Music. <span>Unfiltered Emotion.</span></p>
+      <p class="header-subtitle">Rapper &middot; Singer &middot; Songwriter &middot; Record Producer</p>
+
+      <div class="header-actions">
+        <a class="button button-primary" href="#biography">Discover the story <span aria-hidden="true">&darr;</span></a>
+        <a class="button button-outline" href="#timeline">View timeline</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================================================
+         HERO  |  NF photograph, caption and quick facts
+         Primary image: freely licensed NF photo via Wikimedia Commons.
+         Alternative atmospheric Unsplash URL is noted in the CSS + README.
+         ============================================================ -->
+    <section class="hero section" id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <h2 class="visually-hidden" id="hero-heading">NF in the spotlight</h2>
+
+        <figure class="hero-figure">
+          <div class="hero-image-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/a/a4/NF_photo_2016.jpg"
+              alt="NF (Nathan Feuerstein) performing on stage in 2016"
+              width="1200"
+              height="800"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="hero-corner hero-corner--tl" aria-hidden="true"></span>
+            <span class="hero-corner hero-corner--tr" aria-hidden="true"></span>
+            <span class="hero-corner hero-corner--bl" aria-hidden="true"></span>
+            <span class="hero-corner hero-corner--br" aria-hidden="true"></span>
+          </div>
+
+          <figcaption class="hero-caption">
+            <span class="caption-label">In the frame</span>
+            <p>
+              NF on stage in 2016 &mdash; the year <em>Therapy Session</em> turned private
+              struggle into a Dove Award&ndash;winning anthem and proved that honesty could
+              fill an arena.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Quick-reference facts -->
+        <dl class="stat-grid">
+          <div class="stat">
+            <dt>Born</dt>
+            <dd>March 30, 1991 <span>Gladwin, Michigan, USA</span></dd>
+          </div>
+          <div class="stat">
+            <dt>First release</dt>
+            <dd>Moments, 2010 <span>Self-released as Nathan Feuerstein</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Breakthrough</dt>
+            <dd>No. 1 Billboard 200 <span>Perception, 2017</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Latest chapter</dt>
+            <dd>HOPE, 2023 <span>Fifth studio album &middot; No. 2 Billboard 200</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BIOGRAPHY  |  Four structured paragraphs + sidebar facts
+         ============================================================ -->
+    <section class="bio section section--charcoal" id="biography" aria-labelledby="bio-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>01 &nbsp;/&nbsp; The story</p>
+          <h2 id="bio-heading">Behind the Mask</h2>
+          <p class="section-intro">
+            A small-town kid with a karaoke machine and a lot to say grew into one of
+            hip-hop&rsquo;s most unflinchingly honest voices.
+          </p>
+        </div>
+
+        <div class="bio-grid">
+          <!-- Decorative sidebar: stays visible while the biography scrolls -->
+          <aside class="bio-aside" aria-label="Artist at a glance">
+            <div class="bio-card">
+              <span class="bio-monogram" aria-hidden="true">ИF</span>
+              <h3>Nathan John Feuerstein</h3>
+              <p>Known professionally as <strong>NF</strong> &mdash; real music, no filter.</p>
+            </div>
+            <ul class="bio-facts">
+              <li><span>Origin</span><strong>Gladwin, Michigan</strong></li>
+              <li><span>Active since</span><strong>2010 &ndash; present</strong></li>
+              <li><span>Key influences</span><strong>Eminem, Adele, Ed Sheeran</strong></li>
+              <li><span>Label</span><strong>Capitol / NF Real Music</strong></li>
+            </ul>
+          </aside>
+
+          <article class="bio-copy">
+            <p>
+              Born <strong>March 30, 1991 in Gladwin, Michigan</strong>, Nathan John Feuerstein
+              was the eldest of three children. His childhood was far from easy: his parents
+              divorced, his mother struggled with addiction, and after a painful incident at
+              home his father took custody of him and his sisters. With no easy way to process
+              what was happening, he turned to music as an escape &mdash; first by listening,
+              then by writing. He spent hours in his parents&rsquo; van filling notebooks with
+              rhymes, and recorded himself on a karaoke machine, laying down instrumentals on
+              one microphone and his verses on the other. Eminem was his first and most
+              formative influence in hip-hop, while the melodic storytelling of Adele and Ed
+              Sheeran would later shape his sound. Long before anyone knew the name NF, he was
+              already releasing music on his own terms: the independent album
+              <em>Moments</em> (2010), the single <em>Alone</em> (2011) and the <em>I&rsquo;m
+              Free</em> EP (2012), all credited to his birth name.
+            </p>
+
+            <p>
+              The turning point came in 2014, when he signed with <strong>Capitol Christian
+              Music Group</strong> and released his self-titled EP, which cracked the
+              Billboard Christian, Gospel and Rap album charts. That momentum became
+              <em><strong>Mansion</strong></em> on March 31, 2015 &mdash; a stark, intimate
+              debut that introduced his confessional style to a wider audience. He followed it
+              a year later with <em><strong>Therapy Session</strong></em> (April 22, 2016), an
+              album that peaked at No. 12 on the Billboard 200 and won the GMA Dove Award for
+              Rap/Hip-Hop Album of the Year. Its single <em>Oh Lord</em> earned another Dove
+              in 2017. NF was no longer just a promising new voice; he was an artist willing
+              to put his unresolved pain on the record and let listeners find themselves in it.
+            </p>
+
+            <p>
+              Global success arrived with <em><strong>Perception</strong></em> (October 6,
+              2017). The album debuted at <strong>No. 1 on the Billboard 200</strong> and was
+              certified platinum, making him one of the few artists to top the chart without
+              a previous Hot 100 hit. Its third single, <em><strong>Let You Down</strong></em>,
+              became a slow-burning phenomenon: it climbed for 17 weeks to No. 12 on the Hot
+              100, reached the top five internationally, earned multi-platinum certification
+              and passed a billion spins on iHeartRadio stations. He took that momentum
+              worldwide on the Perception and Perception World Tours, then returned in 2019
+              with <em><strong>The Search</strong></em> &mdash; a darker, more surgical record
+              that confirmed the audience was there for the craft, not just the chorus.
+            </p>
+
+            <p>
+              In the years that followed, NF kept narrowing the distance between the artist
+              and the person. <em><strong>CLOUDS</strong></em> arrived in March 2021 as a
+              mixtape with guest spots from Hopsin and Tech N9ne, while
+              <em><strong>HOPE</strong></em> (April 7, 2023) climbed to No. 2 on the Billboard
+              200 after a painstaking, therapy-informed creative process. Across these
+              records his signature style crystallised: raw, vulnerable lyrics delivered with
+              technical precision over cinematic, built-to-explode production. He has
+              consistently resisted industry boxes &mdash; including the &ldquo;Christian
+              rapper&rdquo; label &mdash; insisting that he writes about what he is actually
+              living through. That refusal to perform an image is exactly why the music feels
+              unfiltered: no persona, no polished answers, just the work.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TIMELINE  |  Career milestones, 2010 to 2023
+         A single-rail vertical timeline keeps the reading order logical
+         on every screen size.
+         ============================================================ -->
+    <section class="timeline-section section section--black" id="timeline" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>02 &nbsp;/&nbsp; The journey</p>
+          <h2 id="timeline-heading">Milestones &amp; Momentum</h2>
+          <p class="section-intro">From a self-released album in Michigan to sold-out stages around the world.</p>
+        </div>
+
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2010</span><span class="timeline-tag">The beginning</span></div>
+              <h3>Moments</h3>
+              <p>His independently released debut album arrives under the name Nathan Feuerstein &mdash; the first chapter of a career built without a blueprint.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2012</span><span class="timeline-tag">First EP</span></div>
+              <h3>I&rsquo;m Free &amp; a new name</h3>
+              <p>After the single <em>Alone</em> and a brief deal with Xist Music, he releases the <em>I&rsquo;m Free</em> EP and begins performing as NF.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2014</span><span class="timeline-tag">Major label</span></div>
+              <h3>Signing with Capitol CMG</h3>
+              <p>The self-titled <em>NF</em> EP becomes his first Billboard-charting release, reaching the Christian, Gospel and Rap album lists.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2015</span><span class="timeline-tag">Studio album</span></div>
+              <h3>Mansion</h3>
+              <p>Released March 31, his first full-length studio album puts his trademark introspection on the map and earns placements on MTV, ESPN and in <em>Madden NFL 16</em>.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2016</span><span class="timeline-tag">Award winner</span></div>
+              <h3>Therapy Session</h3>
+              <p>April 22 brings his highest-charting album yet at No. 12 on the Billboard 200, plus the Dove Award for Rap/Hip-Hop Album of the Year.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2017</span><span class="timeline-tag">Breakthrough</span></div>
+              <h3>Perception &amp; &ldquo;Let You Down&rdquo;</h3>
+              <p>Perception debuts at No. 1 on the Billboard 200 while <em>Let You Down</em> becomes a multi-platinum global hit &mdash; his first entry on the Hot 100.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2019</span><span class="timeline-tag">World tour</span></div>
+              <h3>The Search</h3>
+              <p>July 26 sees the release of his fourth studio album, followed by The Search Tour and the surprise single <em>Paid My Dues</em> later that year.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2021</span><span class="timeline-tag">Mixtape</span></div>
+              <h3>CLOUDS (The Mixtape)</h3>
+              <p>A ten-track March release featuring Hopsin and Tech N9ne, proving his reach beyond the charts and deepening his independent creative network.</p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <div class="timeline-top"><span class="timeline-year">2023</span><span class="timeline-tag">New era</span></div>
+              <h3>HOPE</h3>
+              <p>His fifth studio album lands April 7 and peaks at No. 2 on the Billboard 200 &mdash; the most personal, carefully crafted statement of his career so far.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         QUOTE  |  Accurate lyric from "If You Want Love" (2017)
+         ============================================================ -->
+    <section class="quote-section section" id="quote" aria-labelledby="quote-heading">
+      <div class="container">
+        <figure class="quote-card">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote>
+            <p class="quote-text" id="quote-heading">
+              If you want love, you gon&rsquo; have to go through the pain.<br />
+              If you want love, you gon&rsquo; have to learn how to change.<br />
+              If you want trust, you gon&rsquo; have to give some away.
+            </p>
+          </blockquote>
+          <figcaption class="quote-author">NF &mdash; &ldquo;If You Want Love&rdquo;, <cite>Perception</cite> (2017)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LEGACY  |  Three pillars of the NF sound
+         ============================================================ -->
+    <section class="legacy section section--charcoal" id="legacy" aria-labelledby="legacy-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>03 &nbsp;/&nbsp; The imprint</p>
+          <h2 id="legacy-heading">What Makes It NF</h2>
+          <p class="section-intro">Three constants across every era of the catalogue.</p>
+        </div>
+
+        <div class="legacy-grid">
+          <article class="legacy-card">
+            <span class="legacy-number">01 / Voice</span>
+            <h3>Raw vulnerability</h3>
+            <p>No gloss, no distance. Anxiety, faith, grief and doubt are written in the first person, which is why millions hear their own story in his.</p>
+          </article>
+          <article class="legacy-card">
+            <span class="legacy-number">02 / Sound</span>
+            <h3>Cinematic production</h3>
+            <p>Hushed intros, swelling strings and percussion that hits like a film trailer &mdash; built with longtime collaborator Tommee Profitt for maximum emotional impact.</p>
+          </article>
+          <article class="legacy-card">
+            <span class="legacy-number">03 / Stance</span>
+            <h3>Independent spirit</h3>
+            <p>From the van in Gladwin to his own NF Real Music imprint, he has kept ownership of the narrative and refused the industry&rsquo;s ready-made image.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER  |  Author credit + Oasis Infobyte submission details
+       TODO: replace [Your Name] with your own name before submitting.
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">A tribute to NF</p>
+        <p class="footer-meta">
+          Designed &amp; developed by <strong>[Your Name]</strong> &middot;
+          <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+        </p>
+      </div>
+      <p class="footer-badge">Oasis Infobyte &middot; Web Development &amp; Designing Internship &middot; Level 2 &middot; Task 2</p>
+    </div>
+  </footer>
+</body>
+</html>
