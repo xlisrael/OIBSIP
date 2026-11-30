@@ -1,24 +1,6 @@
-/* ============================================================
-   NF TRIBUTE PAGE  |  style.css
-   Dark, cinematic visual system built with custom CSS3.
-
-   Table of contents
-   01. Design tokens & reset
-   02. Shared layout / typography helpers
-   03. Header & navigation
-   04. Hero (image, caption, stats)
-   05. Biography
-   06. Timeline
-   07. Quote
-   08. Legacy
-   09. Footer
-   10. Responsive breakpoints
-   11. Reduced motion
-   ============================================================ */
-
-/* ------------------------------------------------------------
+/* 
    01. DESIGN TOKENS & RESET
-   ------------------------------------------------------------ */
+*/
 :root {
   /* Surfaces: deep black -> slate, three distinct section backgrounds */
   --ink: #08090b;
@@ -93,9 +75,9 @@ input {
   outline-offset: 4px;
 }
 
-/* ------------------------------------------------------------
+/*
    02. SHARED LAYOUT / TYPOGRAPHY HELPERS
-   ------------------------------------------------------------ */
+*/
 .container {
   width: min(100% - 2.5rem, var(--container));
   margin-inline: auto;
@@ -226,10 +208,10 @@ input {
   border-color: var(--white);
 }
 
-/* ------------------------------------------------------------
+/*
    03. HEADER & NAVIGATION
    Slate gradient header with a faint grid and oversized ИF watermark.
-   ------------------------------------------------------------ */
+*/
 .site-header {
   position: relative;
   display: flex;
@@ -796,11 +778,11 @@ input {
   font-size: 0.93rem;
 }
 
-/* ------------------------------------------------------------
+/*
    07. QUOTE
    Unsplash concert texture, heavily desaturated and darkened.
    Alternative image URL: https://images.unsplash.com/photo-1516280440614-37939bbacd81
-   ------------------------------------------------------------ */
+*/
 .quote-section {
   position: relative;
   isolation: isolate;
@@ -880,9 +862,9 @@ input {
   font-style: normal;
 }
 
-/* ------------------------------------------------------------
+/*
    08. LEGACY
-   ------------------------------------------------------------ */
+*/
 .legacy-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -924,9 +906,9 @@ input {
   font-size: 0.92rem;
 }
 
-/* ------------------------------------------------------------
+/*
    09. FOOTER
-   ------------------------------------------------------------ */
+*/
 .site-footer {
   padding-block: 2.5rem;
   border-top: 1px solid var(--line);
@@ -980,10 +962,9 @@ input {
   text-transform: uppercase;
 }
 
-/* ------------------------------------------------------------
-   10. RESPONSIVE BREAKPOINTS
+/*   10. RESPONSIVE BREAKPOINTS
    Tablet (<= 960px), mobile (<= 640px), small mobile (<= 420px)
-   ------------------------------------------------------------ */
+*/
 @media (max-width: 960px) {
   .bio-grid {
     grid-template-columns: 1fr;
@@ -1107,10 +1088,10 @@ input {
   }
 }
 
-/* ------------------------------------------------------------
+/*
    11. REDUCED MOTION
    Honour users who prefer less animation.
-   ------------------------------------------------------------ */
+*/
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
