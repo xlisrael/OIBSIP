@@ -16,6 +16,7 @@ let expression = "";
 let lastExpression = "";
 let errorMessage = "";
 let justEvaluated = false;
+let caret = 0;
 
 function isOperator(char) {
   return OPERATORS.includes(char);
@@ -26,21 +27,6 @@ function isUnaryPosition(index) {
     return true;
   }
   return isOperator(expression[index - 1]);
-}
-
-function getTrailingNumber() {
-  const end = expression.length;
-  let start = end;
-  while (start > 0 && /[\d.]/.test(expression[start - 1])) {
-    start--;
-  }
-  if (start === end) {
-    return null;
-  }
-  if (start > 0 && expression[start - 1] === "−" && isUnaryPosition(start - 1)) {
-    start--;
-  }
-  return { start: start, end: end, text: expression.slice(start, end) };
 }
 
 function formatResult(value) {
@@ -133,119 +119,200 @@ function formatExpression(text) {
   return "…" + text.slice(-(MAX_EXPRESSION_LENGTH - 1));
 }
 
+/* ---------- Editable display ---------- */
+
+function getSelection() {
+  const start = currentEl.selectionStart;
+  const end = currentEl.selectionEnd;
+  if (start === null || end === null) {
+    return { start: caret, end: caret };
+  }
+  return {
+    start: Math.min(start, expression.length),
+    end: Math.min(end, expression.length)
+  };
+}
+
+function focusField(position) {
+  const pos = Math.max(0, Math.min(position ?? expression.length, expression.length));
+  currentEl.focus();
+  currentEl.setSelectionRange(pos, pos);
+  caret = pos;
+}
+
 function render() {
   display.classList.toggle("error", Boolean(errorMessage));
   if (errorMessage) {
-    expressionEl.textContent = "";
-    currentEl.textContent = errorMessage;
-    return;
+    expressionEl.textContent = errorMessage;
+  } else {
+    expressionEl.textContent = justEvaluated && lastExpression
+      ? formatExpression(lastExpression + "=")
+      : "";
   }
-  expressionEl.textContent = lastExpression ? formatExpression(lastExpression + "=") : formatExpression(expression);
-  const trailing = getTrailingNumber();
-  currentEl.textContent = trailing ? trailing.text : expression || "0";
+  currentEl.value = expression;
+  const pos = Math.min(caret, currentEl.value.length);
+  currentEl.setSelectionRange(pos, pos);
 }
+
+function sanitizeInput(raw, rawCaret) {
+  const aliases = { "-": "−", "*": "×", "/": "÷", ",": "." };
+  let value = "";
+  let nextCaret = rawCaret;
+  for (let index = 0; index < raw.length; index++) {
+    const char = Object.hasOwn(aliases, raw[index]) ? aliases[raw[index]] : raw[index];
+    if (!/^[0-9.+−×÷]$/.test(char)) {
+      if (index < rawCaret) {
+        nextCaret--;
+      }
+      continue;
+    }
+    value += char;
+  }
+  return { value: value, caret: Math.max(0, Math.min(nextCaret, value.length)) };
+}
+
+function clearError() {
+  errorMessage = "";
+}
+
+function leadingZeroRange(position) {
+  const before = expression.slice(0, position);
+  const after = expression.slice(position);
+  if (after && !isOperator(after[0])) {
+    return null;
+  }
+  if (!/(?:^|[+−×÷])−?0$/.test(before)) {
+    return null;
+  }
+  let start = position - 1;
+  if (start > 0 && expression[start - 1] === "−" && isUnaryPosition(start - 1)) {
+    start--;
+  }
+  return { start: start, end: position };
+}
+
+/* ---------- Actions ---------- */
 
 function clearAll() {
   expression = "";
   lastExpression = "";
   errorMessage = "";
   justEvaluated = false;
+  caret = 0;
   render();
+  focusField(0);
 }
 
 function backspace() {
-  if (errorMessage) {
-    clearAll();
-    return;
-  }
+  clearError();
   if (justEvaluated) {
     justEvaluated = false;
     lastExpression = "";
   }
-  expression = expression.slice(0, -1);
-  if (expression === "−") {
-    expression = "";
+  const selection = getSelection();
+  if (selection.start !== selection.end) {
+    expression = expression.slice(0, selection.start) + expression.slice(selection.end);
+    caret = selection.start;
+  } else if (selection.start > 0) {
+    expression = expression.slice(0, selection.start - 1) + expression.slice(selection.start);
+    caret = selection.start - 1;
   }
   render();
+  focusField(caret);
 }
 
 function inputDigit(digit) {
-  if (errorMessage || justEvaluated) {
+  clearError();
+  if (justEvaluated) {
     expression = digit;
-    errorMessage = "";
-    justEvaluated = false;
     lastExpression = "";
+    justEvaluated = false;
+    caret = digit.length;
     render();
+    focusField(caret);
     return;
   }
-  const trailing = getTrailingNumber();
-  if (trailing && trailing.text.replace("−", "") === "0") {
-    const sign = trailing.text.startsWith("−") ? "−" : "";
-    expression = expression.slice(0, trailing.start) + sign + digit;
-    render();
-    return;
-  }
-  expression += digit;
+  const selection = getSelection();
+  const zero = selection.start === selection.end ? leadingZeroRange(selection.start) : null;
+  const from = zero ? zero.start : selection.start;
+  const to = zero ? zero.end : selection.end;
+  expression = expression.slice(0, from) + digit + expression.slice(to);
+  caret = from + digit.length;
   render();
+  focusField(caret);
 }
 
 function inputDecimal() {
-  if (errorMessage || justEvaluated) {
+  clearError();
+  if (justEvaluated) {
     expression = "0.";
-    errorMessage = "";
-    justEvaluated = false;
     lastExpression = "";
+    justEvaluated = false;
+    caret = 2;
     render();
+    focusField(caret);
     return;
   }
-  const trailing = getTrailingNumber();
-  if (trailing) {
-    if (trailing.text.includes(".")) {
-      return;
-    }
-    expression += ".";
-  } else {
-    expression += "0.";
+  const selection = getSelection();
+  const text = expression.slice(0, selection.start) + expression.slice(selection.end);
+  let left = selection.start;
+  let right = selection.start;
+  while (left > 0 && /[\d.]/.test(text[left - 1])) {
+    left--;
   }
+  while (right < text.length && /[\d.]/.test(text[right])) {
+    right++;
+  }
+  if (text.slice(left, right).includes(".")) {
+    expression = text;
+    caret = selection.start;
+    render();
+    focusField(caret);
+    return;
+  }
+  const insert = left === right ? "0." : ".";
+  expression = text.slice(0, selection.start) + insert + text.slice(selection.start);
+  caret = selection.start + insert.length;
   render();
+  focusField(caret);
 }
 
 function inputOperator(operator) {
-  if (errorMessage) {
-    return;
-  }
+  clearError();
   if (justEvaluated) {
     justEvaluated = false;
     lastExpression = "";
-  }
-  if (expression === "") {
-    if (operator === "−") {
-      expression = "−";
-      render();
-    }
+    expression += operator;
+    caret = expression.length;
+    render();
+    focusField(caret);
     return;
   }
-  const trailing = getTrailingNumber();
-  if (trailing) {
-    if (trailing.text.endsWith(".")) {
-      expression = expression.slice(0, -1);
+  const selection = getSelection();
+  let text = expression;
+  let from = selection.start;
+  let to = selection.end;
+  if (selection.start === selection.end) {
+    if (from > 0 && text[from - 1] === "." && /\d/.test(text[from - 2] || "")) {
+      text = text.slice(0, from - 1) + text.slice(from);
+      from--;
+      to = from;
     }
-    expression += operator;
-  } else {
-    const lastIndex = expression.length - 1;
-    if (expression[lastIndex] === "−" && isUnaryPosition(lastIndex)) {
-      return;
+    if (from > 0 && isOperator(text[from - 1])) {
+      from--;
+      to = from + 1;
+    } else if (from < text.length && isOperator(text[from])) {
+      to = from + 1;
     }
-    expression = expression.slice(0, -1) + operator;
   }
+  expression = text.slice(0, from) + operator + text.slice(to);
+  caret = from + operator.length;
   render();
+  focusField(caret);
 }
 
 function calculate() {
   if (errorMessage || expression === "") {
-    return;
-  }
-  if (!getTrailingNumber()) {
     return;
   }
   const input = expression;
@@ -255,14 +322,14 @@ function calculate() {
     expression = formatted;
     justEvaluated = true;
     errorMessage = "";
-    render();
   } catch (error) {
     errorMessage = ERROR_MESSAGES[error.message] || ERROR_MESSAGES.invalid;
-    expression = "";
     lastExpression = "";
     justEvaluated = false;
-    render();
   }
+  caret = expression.length;
+  render();
+  focusField(caret);
 }
 
 function handleAction(action, value) {
@@ -288,6 +355,8 @@ function handleAction(action, value) {
   }
 }
 
+/* ---------- Events ---------- */
+
 document.querySelectorAll("#keys .key").forEach((button) => {
   button.addEventListener("click", () => {
     const value = button.dataset.value;
@@ -307,6 +376,28 @@ document.querySelectorAll("#keys .key").forEach((button) => {
   });
 });
 
+currentEl.addEventListener("input", () => {
+  const raw = currentEl.value;
+  const rawCaret = currentEl.selectionStart ?? raw.length;
+  const sanitized = sanitizeInput(raw, rawCaret);
+  expression = sanitized.value;
+  caret = sanitized.caret;
+  clearError();
+  if (justEvaluated) {
+    justEvaluated = false;
+    lastExpression = "";
+  }
+  render();
+});
+
+["keyup", "click", "select"].forEach((type) => {
+  currentEl.addEventListener(type, () => {
+    if (currentEl.selectionStart !== null) {
+      caret = currentEl.selectionStart;
+    }
+  });
+});
+
 const KEY_MAP = {
   "+": "+",
   "-": "−",
@@ -314,23 +405,37 @@ const KEY_MAP = {
   "/": "÷",
   ".": ".",
   ",": ".",
-  "=": "=",
-  "Enter": "="
+  "=": "="
 };
 
 document.addEventListener("keydown", (event) => {
-  const key = event.key;
-  if (event.target && event.target.tagName === "BUTTON" && (key === "Enter" || key === " ")) {
+  if (event.target === currentEl) {
+    if (event.key === "Enter" || event.key === "=") {
+      event.preventDefault();
+      calculate();
+    } else if (
+      !event.ctrlKey && !event.metaKey && !event.altKey &&
+      (event.key === "Escape" || event.key === "c" || event.key === "C")
+    ) {
+      event.preventDefault();
+      clearAll();
+    }
     return;
   }
-  if (/^\d$/.test(key)) {
-    event.preventDefault();
-    handleAction("digit", key);
+  if (event.target && event.target.tagName === "BUTTON" && (event.key === "Enter" || event.key === " ")) {
     return;
   }
-  if (Object.hasOwn(KEY_MAP, key)) {
+  if (event.ctrlKey || event.metaKey || event.altKey) {
+    return;
+  }
+  if (/^\d$/.test(event.key)) {
     event.preventDefault();
-    const mapped = KEY_MAP[key];
+    handleAction("digit", event.key);
+    return;
+  }
+  if (Object.hasOwn(KEY_MAP, event.key)) {
+    event.preventDefault();
+    const mapped = KEY_MAP[event.key];
     if (mapped === ".") {
       handleAction("decimal");
     } else if (isOperator(mapped)) {
@@ -340,7 +445,7 @@ document.addEventListener("keydown", (event) => {
     }
     return;
   }
-  switch (key) {
+  switch (event.key) {
     case "Backspace":
     case "Delete":
       event.preventDefault();

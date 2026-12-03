@@ -60,18 +60,40 @@ body {
 }
 
 .current {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
   font-size: 2.5rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: right;
+  caret-color: var(--accent);
+}
+
+.current:focus {
+  outline: none;
+}
+
+.current::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.display:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.display.error .expression {
+  color: var(--danger);
+  font-size: 0.85rem;
+  white-space: normal;
 }
 
 .display.error .current {
   color: var(--danger);
-  font-size: 1.05rem;
-  font-weight: 500;
 }
 
 .keys {

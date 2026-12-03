@@ -8,9 +8,18 @@
 </head>
 <body>
   <main class="calculator" aria-label="Calculator">
-    <div class="display" id="display" role="status" aria-live="polite">
-      <div class="expression" id="expression"></div>
-      <div class="current" id="current">0</div>
+    <div class="display" id="display">
+      <div class="expression" id="expression" role="status" aria-live="polite"></div>
+      <input
+        class="current"
+        id="current"
+        type="text"
+        placeholder="0"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Calculator input: type or edit an expression"
+      >
     </div>
 
     <div class="keys" id="keys">
@@ -38,7 +47,7 @@
       <button class="key" type="button" data-value="." aria-label="Decimal point">.</button>
     </div>
 
-    <p class="hint">Keyboard: 0–9 · + − × ÷ · Enter · Backspace · Esc</p>
+    <p class="hint">Click the display to edit · Enter = solve · Esc = clear</p>
   </main>
 
   <script src="script.js"></script>

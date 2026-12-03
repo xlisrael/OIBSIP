@@ -10,10 +10,12 @@ A clean, dependency-free calculator that runs entirely in the browser. It handle
 ## Highlights
 
 - **Zero setup** — open `calculator.html` in a browser and start calculating.
+- **Editable display** — click into the expression, fix a digit or operator with the keyboard or buttons, and solve again.
+- **Clean display** — the full expression stays in the main field while you type; the smaller top line only appears after `=` (or for an error).
 - **No `eval()`** — expressions are parsed by a small custom recursive-descent parser.
 - **Correct precedence** — `×` and `÷` are evaluated before `+` and `−`, so `5 + 3 × 2 = 11`.
 - **Chained operations** — keep operating on the last result without pressing clear.
-- **Graceful errors** — division by zero, malformed input, and out-of-range results show readable messages instead of crashing.
+- **Graceful errors** — division by zero, malformed input, and out-of-range results show readable messages above the display while your input stays editable.
 - **Mouse, touch, and keyboard** support with accessible labels and visible focus states.
 - **Responsive** — the 4-column grid adapts to narrow screens.
 
@@ -68,12 +70,16 @@ Then visit <http://localhost:8000/calculator.html>. This is not required; the ap
 
 | Button | Action |
 | --- | --- |
-| `0`–`9` | Enter a digit (replaces a leading zero) |
+| `0`–`9` | Insert a digit at the cursor (replaces a leading zero or selected text) |
 | `.` | Add a decimal point; only one per number |
-| `+`, `−`, `×`, `÷` | Choose an operation; pressing another operator replaces it |
+| `+`, `−`, `×`, `÷` | Insert an operation at the cursor; a neighbouring operator is replaced |
 | `=` | Evaluate the expression and show the result |
-| `C` | Reset everything to `0` |
-| `⌫` | Delete the last entered character |
+| `C` | Reset everything (the display shows `0` again) |
+| `⌫` | Delete the character before the cursor (or the selection) |
+
+### Editing directly
+
+The large display is a real text field. Click anywhere in it, move the cursor, and type to correct a typo: `-`, `*`, and `/` are automatically converted to `−`, `×`, and `÷`, invalid characters are ignored, and `Enter` or `=` solves the edited expression. Buttons insert at the same cursor position, so you can mix clicking and typing.
 
 ### Keyboard shortcuts
 
@@ -83,23 +89,26 @@ Then visit <http://localhost:8000/calculator.html>. This is not required; the ap
 | `+`, `-`, `*`, `/` | Add, subtract, multiply, divide (`-` → `−`, `*` → `×`, `/` → `÷`) |
 | `.` or `,` | Decimal point |
 | `Enter` or `=` | Evaluate |
-| `Backspace` or `Delete` | Delete last character |
+| `Backspace` or `Delete` | Delete the last character (native editing inside the display) |
 | `Esc`, `c`, or `C` | Clear |
 
-The display has two lines: the top line shows the expression being built (or the previous expression with `=` after a calculation), and the large line shows the current input or result.
+With focus outside the display, the same digit/operator keys and shortcuts work globally. `Ctrl`/`Cmd` shortcuts such as copy and paste are left untouched.
+
+While you type, the large field holds the entire expression. The smaller top line stays empty until you press `=` or `Enter` — it then shows the expression you just solved with a trailing `=`, while the answer remains in the large field. Press an operator next to keep calculating from that answer, and the top line clears again.
 
 ## How It Works
 
 ### State
 
-Four variables in `script.js` drive the UI:
+Five variables in `script.js` drive the UI:
 
 - `expression` — the raw input string, using `−`, `×`, and `÷` symbols.
-- `lastExpression` — the expression that produced the last result, shown above the answer.
-- `errorMessage` — the active error text, which switches the display into error styling.
-- `justEvaluated` — tracks whether `=` was just pressed, so the next digit starts a fresh calculation.
+- `lastExpression` — the expression that produced the last result, shown above the answer after `=`.
+- `errorMessage` — the active error text shown above the display when a calculation fails.
+- `justEvaluated` — tracks whether `=` was just pressed, so a digit or decimal starts fresh but an operator continues from the result.
+- `caret` — the cursor position kept in sync so button input and direct typing insert at the same place.
 
-Every change calls `render()`, which keeps the display, error state, and accessibility status in sync.
+Every change calls `render()`, which keeps the display, error state, and caret in sync.
 
 ### Evaluation without `eval()`
 
@@ -115,9 +124,9 @@ That layering enforces standard arithmetic precedence and supports expressions s
 
 - A leading `0` is replaced when you type another digit; `0.` is allowed.
 - A second decimal point in the same number is ignored.
-- Typing a new operator after an operator replaces the previous one.
-- A leading `−` is treated as a unary minus (the parser also understands unary signs after operators).
-- After a result, typing a digit or `.` begins a new expression; typing an operator continues from the result.
+- Typing a new operator next to an existing operator replaces it.
+- The large display is editable: you can place the cursor anywhere to insert, overwrite, or delete just the character that is wrong.
+- After a result, typing a digit or `.` begins a new expression; typing an operator continues from the result and clears the top summary line.
 
 ### Errors
 
@@ -127,11 +136,11 @@ That layering enforces standard arithmetic precedence and supports expressions s
 | `Error: Invalid expression` | Input that cannot be parsed |
 | `Error: Number out of range` | A non-finite result |
 
-Press `C`, `⌫`, or any digit to recover from an error state.
+The invalid expression remains in the large field so you can fix just the mistake (for example, change the `0` in `8÷0` to a `2`) and press `=`. Typing, pressing `⌫`, or pressing `C` clears the error message.
 
 ### Events
 
-All buttons are registered with `addEventListener()` on the `#keys .key` collection — there are no inline `onclick` attributes in the HTML. A single `handleAction()` function uses a `switch` statement to dispatch `digit`, `decimal`, `operator`, `equals`, `clear`, and `backspace` actions. A global `keydown` listener maps physical keys to the same actions, so mouse and keyboard input follow identical rules.
+All buttons are registered with `addEventListener()` on the `#keys .key` collection — there are no inline `onclick` attributes in the HTML. A single `handleAction()` function uses a `switch` statement to dispatch `digit`, `decimal`, `operator`, `equals`, `clear`, and `backspace` actions. The display input also listens for `input` so direct typing is normalized in place (`- * / ,` → `− × ÷ .`, invalid chars removed) at the current caret. A global `keydown` listener maps physical keys to the same actions when focus is outside the display, while leaving normal editing and `Ctrl`/`Cmd` shortcuts alone inside it.
 
 ## Feature Checklist
 
@@ -145,7 +154,7 @@ All buttons are registered with `addEventListener()` on the `#keys .key` collect
 - [x] Operator chaining: sequential operations (e.g., `5 + 3 × 2`) without a full reset
 - [x] CSS Grid used for button layout alignment
 - [x] Event listeners on all buttons (no inline `onclick` attributes in HTML)
-- [x] Bonus: correct operator precedence, unary minus, keyboard shortcuts, accessible labels, responsive layout
+- [x] Bonus: correct operator precedence, editable display/cursor insertion, keyboard shortcuts, accessible labels, responsive layout
 
 ## Manual Test Cases
 
@@ -156,11 +165,13 @@ All buttons are registered with `addEventListener()` on the `#keys .key` collect
 | `2` `+` `3` `×` `4` `−` `6` `÷` `2` `=` | `11` |
 | `10` `÷` `4` `=` | `2.5` |
 | `−` `3` `+` `5` `=` | `2` (unary minus) |
-| `8` `÷` `0` `=` | `Error: Cannot divide by zero` |
+| `8` `÷` `0` `=` | `Error: Cannot divide by zero` shown on top line; `8÷0` stays editable below |
+| Edit `8÷0` to `8÷2`, press `=` | `4` (fix only the mistake) |
 | `1` `.` `5` `×` `2` `=` | `3` |
 | `1` `.` `.` | Second decimal point ignored |
-| `9` `⌫` | Display returns to `0` |
-| `C` at any time | Display resets to `0` and errors clear |
+| `9` `⌫` | Display becomes empty and shows placeholder `0` |
+| `C` at any time | Display resets and errors clear |
+| `5` `+` `3` `×` `2` `=` then `+` `4` `=` | `15` (result remains on main line, continues the operation) |
 | `2` `+` `3` `=` then `4` `=` | `4` (new calculation after a result) |
 | Type `1`, `+`, `-`, `3`, `=` on the keyboard | `−2` (a new operator replaces the previous one) |
 
